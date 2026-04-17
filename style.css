@@ -129,3 +129,37 @@ h1 {
     border-radius: 5px;
     border: 2px dashed #dee2e6;
 }
+
+.error-message {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.error-message .close-btn {
+    background: none;
+    border: none;
+    color: #721c24;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    margin-left: 1rem;
+}
+
+.error-message .close-btn:hover {
+    opacity: 0.7;
+}
+
+.storage-warning {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+}
