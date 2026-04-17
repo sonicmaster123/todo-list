@@ -119,3 +119,13 @@ h1 {
 .delete-btn:hover {
     background: #c82333;
 }
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #6c757d;
+    font-size: 1.125rem;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border: 2px dashed #dee2e6;
+}

@@ -20,6 +20,14 @@ document.addEventListener('DOMContentLoaded', function() {
     function renderTodos() {
         todoList.innerHTML = '';
         
+        if (todos.length === 0) {
+            const emptyState = document.createElement('div');
+            emptyState.className = 'empty-state';
+            emptyState.textContent = '暂无待办事项';
+            todoList.appendChild(emptyState);
+            return;
+        }
+        
         todos.forEach((todo) => {
             const li = document.createElement('li');
             li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
