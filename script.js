@@ -9,17 +9,25 @@ document.addEventListener('DOMContentLoaded', function() {
         localStorage.setItem('todos', JSON.stringify(todos));
     }
 
+    function findTodoById(id) {
+        return todos.find(todo => todo.id === id);
+    }
+
+    function findTodoIndexById(id) {
+        return todos.findIndex(todo => todo.id === id);
+    }
+
     function renderTodos() {
         todoList.innerHTML = '';
         
-        todos.forEach((todo, index) => {
+        todos.forEach((todo) => {
             const li = document.createElement('li');
             li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
             
             li.innerHTML = `
-                <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''} data-index="${index}">
+                <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''} data-id="${todo.id}">
                 <span class="todo-text">${escapeHtml(todo.text)}</span>
-                <button class="delete-btn" data-index="${index}">删除</button>
+                <button class="delete-btn" data-id="${todo.id}">删除</button>
             `;
             
             todoList.appendChild(li);
@@ -64,17 +72,23 @@ document.addEventListener('DOMContentLoaded', function() {
         const target = e.target;
         
         if (target.classList.contains('todo-checkbox')) {
-            const index = parseInt(target.getAttribute('data-index'));
-            todos[index].completed = target.checked;
-            saveTodos();
-            renderTodos();
+            const id = parseInt(target.getAttribute('data-id'));
+            const todo = findTodoById(id);
+            if (todo) {
+                todo.completed = target.checked;
+                saveTodos();
+                renderTodos();
+            }
         }
         
         if (target.classList.contains('delete-btn')) {
-            const index = parseInt(target.getAttribute('data-index'));
-            todos.splice(index, 1);
-            saveTodos();
-            renderTodos();
+            const id = parseInt(target.getAttribute('data-id'));
+            const index = findTodoIndexById(id);
+            if (index !== -1) {
+                todos.splice(index, 1);
+                saveTodos();
+                renderTodos();
+            }
         }
     });
 
